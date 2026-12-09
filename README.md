@@ -1,4 +1,7 @@
 # Luraph 15.2 + Flow VM — локальный форк
+Luraph Working pretty good
+Flow VM testing not recovered output
+
 Для Использования можно использовать .cmd просто перетащить файл с папки деобфускатора на файл песпатрон.cmd ЛИБО
 в консоли проекта
 node pesfuscator.js название файла
