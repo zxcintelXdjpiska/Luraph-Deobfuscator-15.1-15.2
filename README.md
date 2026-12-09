@@ -95,8 +95,8 @@ Luau, AST-парсеры и единственная JS-зависимость �
 Распакуйте ZIP целиком. Запуск из PowerShell или cmd:
 
 ```powershell
-node .\deob.js "C:\Scripts\input.lua" -o "C:\Scripts\result.luau"
-.\deob.cmd "C:\Scripts\input.lua" -o "C:\Scripts\result.luau"
+node pesfuscator.js "C:\Scripts\input.lua" -o "C:\Scripts\result.luau"
+pesfuscator.cmd "C:\Scripts\input.lua" -o "C:\Scripts\result.luau"
 ```
 
 Без -o результат сохраняется в output рядом с входным файлом.
