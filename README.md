@@ -41,7 +41,7 @@ node pesfuscator.js название файла
 CLI теперь распознаёт такие файлы и очищает их без повторного выполнения:
 
 ```powershell
-node .\deob.js .\4414.lua -o .\output\4414.next.luau
+node pesfuscator.js 4414.lua -o .\output\4414.next.luau
 ```
 
 Большие трассы используют локальную таблицу для переменных, чтобы не превышать
@@ -58,11 +58,11 @@ node .\deob.js .\4414.lua -o .\output\4414.next.luau
 проходит bootstrap проверенного образца и сохраняет прототип до запуска payload.
 
 ```powershell
-node .\deob.js "C:\Scripts\flow.lua" --detect
-node .\deob.js "C:\Scripts\flow.lua" -o ".\output\flow.cleaned.luau"
-node .\deob.js "C:\Scripts\flow.lua" --plugin flow_vm --flow-trace --extract-literals -o ".\output\flow.inspected.luau"
-node .\deob.js .\samples\flowvm-v15-c4052c40.luau --flow-dump -o .\output\flow.bootstrap.luau
-node .\deob.js .\samples\flowvm-v15-c4052c40.luau --flow-scopes --timeout 60 -o .\output\flow.scopes.luau
+node pesfuscator.js "C:\Scripts\flow.lua" --detect
+node pesfuscator.js "C:\Scripts\flow.lua" -o ".\output\flow.cleaned.luau"
+node pesfuscator.js "C:\Scripts\flow.lua" --plugin flow_vm --flow-trace --extract-literals -o ".\output\flow.inspected.luau"
+node pesfuscator.js .\samples\flowvm-v15-c4052c40.luau --flow-dump -o .\output\flow.bootstrap.luau
+node pesfuscator.js .\samples\flowvm-v15-c4052c40.luau --flow-scopes --timeout 60 -o .\output\flow.scopes.luau
 ```
 
 Flow VM распознаётся автоматически; `--plugin flow_vm` принудительно выбирает
