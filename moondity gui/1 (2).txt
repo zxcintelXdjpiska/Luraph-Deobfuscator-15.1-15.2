@@ -1,3 +1,7 @@
+-- This File Got Nuked by zxcintel( @pespatron0821 discord) best envlogger r3e  and https://discord.gg/32g4zFQpX pesfuscator) if u wanna donate to me see a txt files in main library goodluck
+-- ============================================================================
+-- PESFUSCATOR / ENVLOGGER r3e / zxcintel
+-- ============================================================================
 -- Moondiety gui need fix  zxcintel😪
 local UserInputService = game:GetService('UserInputService')
 local Players = game:GetService('Players')
