@@ -1,0 +1,289 @@
+-- This File Got Nuked by zxcintel( @pespatron0821 discord) best envlogger r3e  and https://discord.gg/32g4zFQpX pesfuscator) if u wanna donate to me see a txt files in main library goodluck
+-- ============================================================================
+-- PESFUSCATOR / ENVLOGGER r3e / zxcintel
+-- ============================================================================
+-- ENVLOG TRACE: behavior only; this is not devirtualized source
+-- run status: finished
+-- coverage warning: no HTTP response was supplied; remote-dependent paths remain unverified
+-- coverage warning: required module source is unavailable; module-dependent paths remain unverified
+getgenv().MV_OMIT = function(arg, arg2)
+end
+getgenv().MV_OMIT_CFF = function(arg, arg2)
+end
+getgenv().MV_OMIT_VM = function(arg, arg2)
+end
+getgenv().MV_CFF = function(arg, arg2)
+end
+getgenv().MV_VM = function(arg, arg2)
+end
+getgenv().MV_COMPRESS = function(arg, arg2)
+end
+getgenv().MV_ENC_FUNC = function(arg3, arg4)
+end
+getgenv().MV_ENC_STR = function(arg5, arg6)
+end
+getgenv().MV_INLINE = function(arg, arg2)
+end
+getgenv().MV_INDEX_TO_NUM = function(arg, arg2)
+end
+getgenv().MV_CRASH = function(arg7, arg8)
+end
+task.spawn(function(...)
+	local StarterGui = game:GetService("StarterGui")
+	getgenv().Fn_Running = true
+	getgenv().fn_running = true
+	StarterGui:SetCore("SendNotification", { Text = "Loading Script...", Title = "Foxname ss2", Duration = 6 })
+	game:HttpGet("https://github.com/Footagesus/WindUI/releases/latest/download/main.lua")
+	local Players = game:GetService("Players")
+	local ReplicatedStorage = game:GetService("ReplicatedStorage")
+	task.spawn(function(...)
+		makefolder("Assets")
+		makefolder("Assets/Data")
+		readfile("Assets/Data/afkar_icon.jpg")
+		http_request({
+	Method = "GET",
+	Url = "https://raw.githubusercontent.com/afkar-gg/bot-proxy/refs/heads/main/IMG-20250523-WA0002.jpg?v=1798020509"
+})
+	end)
+	makefolder("WindUI")
+	makefolder("WindUI/99NightsInTheForest")
+	makefolder("Foxname_99Nights")
+	for __lph_repeat_1 = 1, 12 do
+		task.wait(0.02)
+	end
+	workspace:WaitForChild("Items", 5)
+	game.ReplicatedStorage:WaitForChild("RemoteEvents", 5)
+	game.Players.LocalPlayer:WaitForChild("Inventory", 5)
+	local Characters = workspace:WaitForChild("Characters", 5)
+	_G.KillAura = false
+	_G.KillAuraRange = 100
+	_G.GunAura = false
+	_G.GunAuraRange = 150
+	_G.ChopAura = false
+	_G.ChopAuraRange = 100
+	_G.ChopTreeType = {}
+	OverlapParams.new().FilterType = Enum.RaycastFilterType.Include
+	OverlapParams.new().FilterDescendantsInstances = { Characters }
+	OverlapParams.new().MaxParts = 0
+	local Client = game.Players.LocalPlayer.PlayerScripts:WaitForChild("Client")
+	require(Client)
+	getgenv().__FN99LiveGunAuraVersion = 1
+	getgenv().__FN99GunReloadFixVersion = 1
+	local Client2 = game.Players.LocalPlayer.PlayerScripts:WaitForChild("Client")
+	require(Client2)
+	OverlapParams.new().FilterType = Enum.RaycastFilterType.Include
+	OverlapParams.new().FilterDescendantsInstances = { Characters }
+	OverlapParams.new().MaxParts = 0
+	local Map = workspace:FindFirstChild("Map")
+	local Foliage = Map:FindFirstChild("Foliage")
+	Foliage:GetAttribute("Resource")
+	local descendants = Foliage:GetDescendants()
+	for i, v in ipairs(descendants) do
+		v:GetAttribute("Resource")
+	end
+	local Landmarks = Map:FindFirstChild("Landmarks")
+	Landmarks:GetAttribute("Resource")
+	local descendants2 = Landmarks:GetDescendants()
+	for i2, v2 in ipairs(descendants2) do
+		v2:GetAttribute("Resource")
+	end
+	getgenv().__FN99TreeCatalogConnections = {}
+	local Foliage2 = Map:FindFirstChild("Foliage")
+	local Landmarks2 = Map:FindFirstChild("Landmarks")
+	OverlapParams.new().FilterType = Enum.RaycastFilterType.Include
+	OverlapParams.new().MaxParts = 0
+	workspace:FindFirstChild("Items")
+	ReplicatedStorage:FindFirstChild("RemoteEvents")
+	ReplicatedStorage.RemoteEvents:FindFirstChild("RequestConsumeItem")
+	ReplicatedStorage:FindFirstChild("RemoteEvents")
+	ReplicatedStorage.RemoteEvents:FindFirstChild("RequestPickFlower")
+	Players.LocalPlayer:WaitForChild("PlayerGui")
+	local RemoteEvents = ReplicatedStorage:WaitForChild("RemoteEvents")
+	RemoteEvents:FindFirstChild("CraftItem")
+	RemoteEvents:FindFirstChild("RequestStartDraggingItem")
+	RemoteEvents:FindFirstChild("StopDraggingItem")
+	RemoteEvents:FindFirstChild("RequestBagStoreItem")
+	RemoteEvents:FindFirstChild("EquipItemHandle")
+	_G.AutoDayMoveItem = function(arg9, arg10)
+	end
+	RemoteEvents:FindFirstChild("RequestHotbarItem")
+	_G.AutoDayRun = function(arg11, arg12)
+		Players.LocalPlayer.Character:WaitForChild("HumanoidRootPart", 5)
+		_G.AutoDayStatus = "Starting Auto Day..."
+	end
+	_G.AutoToggleRef = {}
+	ReplicatedStorage:WaitForChild("RemoteEvents")
+	local Items = workspace:WaitForChild("Items")
+	_G.AutoFuelB = { "Log", "Coal", "Oil Barrel", "Fuel Canister", "Biofuel" }
+	_G.AutoFuel = false
+	_G.AutoFood = false
+	_G.AutoScrapperH = false
+	_G.AutoScrapper = {
+	"Chair",
+	"Broken Fan",
+	"Sheet Metal",
+	"Bolt",
+	"Metal Chair",
+	"Broken Microwave",
+	"Old Car Engine",
+	"Old Radio",
+	"Washing Machine",
+	"Cultist Gem",
+	"Tyre",
+	"UFO Junk",
+	"UFO Component"
+}
+	_G.TypeFoodToFill = "Carrot"
+	_G.AutoEat = false
+	_G.AutoOpenAllChests = false
+	getgenv().TypeSelect = {
+	Food = {
+		"Morsel",
+		"Cooked Morsel",
+		"Steak",
+		"Cooked Steak",
+		"Berry",
+		"Carrot",
+		"Cake",
+		"Chilli",
+		"Stew",
+		"Meat? Sandwich",
+		"Corn",
+		"Pumpkin"
+	},
+	Fuel = { "Coal", "Oil Barrel", "Fuel Canister", "Biofuel" },
+	Gun = {
+		"Revolver",
+		"Revolver Ammo",
+		"Rifle",
+		"Rifle Ammo",
+		"Tactical Shotgun",
+		"Raygun",
+		"Laser Canon",
+		"Crossbow",
+		"Infernal Crossbow",
+		"Leather Body",
+		"Iron Body",
+		"Alien Amour"
+	},
+	Metal = {
+		"Broken Fan",
+		"Sheet Metal",
+		"Bolt",
+		"Metal Chair",
+		"Broken Microwave",
+		"Old Car Engine",
+		"Old Radio",
+		"WashingMachine",
+		"Cultist Gem",
+		"Tyre",
+		"Gem of the Forest Fragment",
+		"UFO Junk",
+		"UFO Component"
+	},
+	Other = {
+		"Halloween Candle",
+		"Meteor Shard",
+		"Gold Shard",
+		"Raw Obsidiron Ore",
+		"Scalding Obsidiron Ingot",
+		"Obsidiron Ingot",
+		"Anvil Front",
+		"Anvil Base",
+		"Anvil Back",
+		"Sacrifice Totem",
+		"Bunny Foot",
+		"Wolf Pelt",
+		"Alpha Wolf Pelt",
+		"Bear Pelt",
+		"Wolf Corpse",
+		"Alpha Wolf Corpse",
+		"Bear Corpse",
+		"Polar Bear Pelt",
+		"Coin Stack",
+		"Arctic Wolf Pelt",
+		"Mammoth Tusk",
+		"Cultist King Antler",
+		"Scorpion Shell"
+	},
+	Resources = { "Log", "Chair", "Sapling", "Diamond", "Cultist", "Crossbow Cultist", "Alien", "Hologram Emitter" },
+	Tool = {
+		"Old Flashlight",
+		"Strong Flashlight",
+		"Good Axe",
+		"Strong Axe",
+		"Chainsaw",
+		"Good Sack",
+		"Giant Sack",
+		"Kunai",
+		"Morningstar",
+		"Wildfire",
+		"Infernal Sack",
+		"Defense Blueprint",
+		"Bear Trap Blueprint",
+		"Lava Mine Blueprint",
+		"MedKit",
+		"Bandage",
+		"Spear",
+		"Poison Spear",
+		"Thorn Body",
+		"Obsidiron Body",
+		"Obsidiron Hammer",
+		"Obsidiron Boots",
+		"Cultist King Mace"
+	}
+}
+	_G.ItemToPos = "Player"
+	_G.BringWithoutTPMode = "Normal"
+	task.spawn(function(...)
+		task.wait(1.5)
+	end)
+	local connection
+	getgenv().__FN99BringItemConnection = connection
+	local players = Players:GetPlayers()
+	for i3, v3 in ipairs(players) do
+	end
+	local Characters2 = workspace:FindFirstChild("Characters")
+	local children = Characters2:GetChildren()
+	for i4, v4 in ipairs(children) do
+	end
+	getgenv().TreeShapes = {
+	Circle = function(arg13, arg14)
+		end,
+	Cross = function(arg15, arg16)
+		end,
+	Diamond = function(arg17, arg18)
+		end,
+	Heart = function(arg19, arg20)
+		end,
+	Pentagon = function(arg21, arg22)
+		end,
+	Spiral = function(arg23, arg24)
+		end,
+	Square = function(arg25, arg26)
+		end,
+	Star = function(arg27, arg28)
+		end,
+	Triangle = function(arg29, arg30)
+		end
+}
+	local Map2 = workspace:FindFirstChild("Map")
+	local Foliage3 = Map2:FindFirstChild("Foliage")
+	local children2 = Foliage3:GetChildren()
+	for i5, v5 in ipairs(children2) do
+		v5:GetAttribute("Resource")
+		local Trunk = v5:FindFirstChild("Trunk")
+		local Assets = ReplicatedStorage:FindFirstChild("Assets")
+		local Interface = Assets:FindFirstChild("Interface")
+		local HealthBars = Interface:FindFirstChild("HealthBars")
+		local HealthBar = HealthBars:FindFirstChild("HealthBar")
+		local clone = HealthBar:Clone()
+		clone.Name = "TreeCustomHealthBar"
+		clone.Adornee = Trunk
+		clone.StudsOffset = Vector3.new(0, ((Trunk.Size.Y / 2) + 1), 0)
+		clone.Enabled = false
+		clone.Parent = Trunk
+		v5:GetAttribute("Health")
+		v5:GetAttribute("MaxHealth")
+	end
+end)
