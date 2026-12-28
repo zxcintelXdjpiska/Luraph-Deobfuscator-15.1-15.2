@@ -1,0 +1,758 @@
+-- anti tam===== 15.2 larph https://discord.gg/32g4zFQpX
+-- by intel
+-- 25.12.2026
+local AntiTamper = {}
+local SCHEMA = 2
+local PROFILE_IDS = { 1, 2, 3, 5, 6 }
+local MAX_ROWS = 128
+local MAX_DEPTH = 8
+local MAX_NODES = 4096
+local PROFILES = {
+    [1] = {
+        sample = 1,
+        position = { 0, 0, 0, 0 },
+        size = { 0, 123, 0, 102 },
+        controlPoints = { { { 0.125, -6, 0, 6 }, { 0, -5, 0, -8 }, { 0, 2, -0.0625, 4 } }, { { 0.5, -1, 0.5, -7 }, { 0, 3, 0, -8 }, { -0.125, 2, 0, 4 } }, { { 0, 1, 0.0625, -1 }, { 0, 0, 0, 0 }, { 0, -2, 0.125, 0 } }, { { 0.25, -8, 0, 2 }, { 0, 0, 0, 0 }, { 0.0625, -3, 0.125, 2 } }, { { 0.5, 2, 0.5, 7 }, { 0, 5, 0.125, 3 }, { 0, 0, 0, 0 } } },
+        queries = { {
+                method = "GetLength",
+            }, {
+                method = "GetPositionOnCurve",
+                t = 0.6666666865348816,
+            }, {
+                method = "GetPositionOnCurve",
+                t = 0.5,
+            }, {
+                method = "GetPositionOnCurve",
+                t = 0.7142857313156128,
+            }, {
+                method = "GetPositionOnCurve",
+                t = 0.1666666716337204,
+            }, {
+                method = "GetTangentOnCurve",
+                t = 0.5714285969734192,
+            }, {
+                method = "GetTangentOnCurve",
+                t = 0.3571428656578064,
+            }, {
+                method = "GetTangentOnCurve",
+                t = 0.0714285746216774,
+            }, {
+                method = "GetTangentOnCurve",
+                t = 0.800000011920929,
+            }, {
+                method = "GetPositionOnCurveArcLength",
+                t = 0.1818181872367859,
+            }, {
+                method = "GetPositionOnCurveArcLength",
+                t = 0.4000000059604645,
+            }, {
+                method = "GetTangentOnCurveArcLength",
+                t = 0.4444444477558136,
+            }, {
+                method = "GetTangentOnCurveArcLength",
+                t = 0.2142857164144516,
+            }, {
+                method = "GetTangentOnCurveArcLength",
+                t = 0.6875,
+            } },
+        taskDelay = 146,
+        folderName = "479488",
+        digest = "c2b8652db2606bac8158f1031360616fa65118c4ff5ecac128f248862881671a",
+    },
+    [2] = {
+        sample = 2,
+        position = { 0, 0, 0, 0 },
+        size = { 0, 114, 0, 193 },
+        controlPoints = { { { 0, 9, 0, -6 }, { 0, 0, 0, 0 }, { 0, 0, 0, -7 } }, { { 0, -4, 0, -8 }, { 0.125, -2, 0.125, 5 }, { 0, -6, 0, 4 } }, { { 0.5, -9, 0.0625, -10 }, { 0, 0, 0, 0 }, { 0, -7, 0, -3 } }, { { 0, -1, 0.5, 3 }, { 0, 0, 0, 0 }, { 0, -5, 0, 3 } }, { { 0.375, -6, 0.375, 3 }, { 0.125, -6, 0.125, 5 }, { 0, 0, 0, 0 } }, { { 0.25, 8, 0.5, 5 }, { 0, 4, 0, -6 }, { 0, 0, 0, 0 } } },
+        queries = { {
+                method = "GetLength",
+            }, {
+                method = "GetPositionOnCurve",
+                t = 0.6000000238418579,
+            }, {
+                method = "GetPositionOnCurve",
+                t = 0.125,
+            }, {
+                method = "GetPositionOnCurve",
+                t = 0.1428571492433548,
+            }, {
+                method = "GetTangentOnCurve",
+                t = 0.5333333611488342,
+            }, {
+                method = "GetTangentOnCurve",
+                t = 0.75,
+            }, {
+                method = "GetTangentOnCurve",
+                t = 0.4285714328289032,
+            }, {
+                method = "GetPositionOnCurveArcLength",
+                t = 0.8999999761581421,
+            }, {
+                method = "GetPositionOnCurveArcLength",
+                t = 0.6000000238418579,
+            }, {
+                method = "GetPositionOnCurveArcLength",
+                t = 0.5,
+            }, {
+                method = "GetTangentOnCurveArcLength",
+                t = 0.1538461595773697,
+            }, {
+                method = "GetTangentOnCurveArcLength",
+                t = 0.8333333134651184,
+            }, {
+                method = "GetTangentOnCurveArcLength",
+                t = 0.8125,
+            } },
+        taskDelay = 502,
+        folderName = "1962067461",
+        digest = "5ae69ab0c9216b0490f7c7901bd1fe6ced1a3f9689503e15da947f8efb79c28b",
+    },
+    [3] = {
+        sample = 3,
+        position = { 0, 0, 0, 0 },
+        size = { 0, 158, 0, 153 },
+        controlPoints = { { { 0.25, 9, 0.25, 1 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 } }, { { 0, 6, 0, 4 }, { 0, -2, 0, -4 }, { 0, 0, 0, 0 } }, { { 0.5, -4, 0.25, -3 }, { 0, 0, 0, 0 }, { -0.0625, 0, 0.125, 3 } }, { { 0, -2, 0.5, -7 }, { 0.125, -1, 0, 6 }, { 0, 1, 0, 5 } }, { { 0.1875, -2, 0, -2 }, { 0, 6, 0, -5 }, { 0, 0, 0, 0 } }, { { 0.375, 8, 0.1875, -9 }, { 0, -3, -0.125, 3 }, { 0.125, 7, 0.125, -1 } } },
+        queries = { {
+                method = "GetLength",
+            }, {
+                method = "GetPositionOnCurve",
+                t = 0.0714285746216774,
+            }, {
+                method = "GetPositionOnCurve",
+                t = 0.699999988079071,
+            }, {
+                method = "GetPositionOnCurve",
+                t = 0.4545454680919647,
+            }, {
+                method = "GetPositionOnCurve",
+                t = 0.4000000059604645,
+            }, {
+                method = "GetTangentOnCurve",
+                t = 0.0714285746216774,
+            }, {
+                method = "GetTangentOnCurve",
+                t = 0.20000000298023224,
+            }, {
+                method = "GetPositionOnCurveArcLength",
+                t = 0.20000000298023224,
+            }, {
+                method = "GetPositionOnCurveArcLength",
+                t = 0.4375,
+            }, {
+                method = "GetTangentOnCurveArcLength",
+                t = 0.6875,
+            }, {
+                method = "GetTangentOnCurveArcLength",
+                t = 0.75,
+            }, {
+                method = "GetTangentOnCurveArcLength",
+                t = 0.06666667014360428,
+            } },
+        taskDelay = 844,
+        folderName = "1942460327",
+        digest = "608fd9c4f38d2b3121cc54bd080647be6288582180d1ee003f44edf92d40ccb6",
+    },
+    [5] = {
+        sample = 5,
+        position = { 0, 0, 0, 0 },
+        size = { 0, 162, 0, 188 },
+        controlPoints = { { { 0.0625, 9, 0.125, 1 }, { 0, 4, 0, 5 }, { 0, 0, 0, 0 } }, { { 0.5, -6, 0, -10 }, { 0, -5, 0, -3 }, { 0, -3, 0, -5 } }, { { 0, 4, 0.25, 7 }, { 0, 0, 0, 0 }, { -0.125, 4, 0, -5 } } },
+        queries = { {
+                method = "GetLength",
+            }, {
+                method = "GetPositionOnCurve",
+                t = 0.2857142984867096,
+            }, {
+                method = "GetPositionOnCurve",
+                t = 0.46666666865348816,
+            }, {
+                method = "GetTangentOnCurve",
+                t = 0.75,
+            }, {
+                method = "GetTangentOnCurve",
+                t = 0.1818181872367859,
+            }, {
+                method = "GetTangentOnCurve",
+                t = 0.4000000059604645,
+            }, {
+                method = "GetTangentOnCurve",
+                t = 0.2666666805744171,
+            }, {
+                method = "GetPositionOnCurveArcLength",
+                t = 0.27272728085517883,
+            }, {
+                method = "GetPositionOnCurveArcLength",
+                t = 0.0714285746216774,
+            }, {
+                method = "GetTangentOnCurveArcLength",
+                t = 0.6000000238418579,
+            }, {
+                method = "GetTangentOnCurveArcLength",
+                t = 0.2857142984867096,
+            }, {
+                method = "GetTangentOnCurveArcLength",
+                t = 0.1666666716337204,
+            } },
+        taskDelay = 225,
+        folderName = "1484690079",
+        digest = "b47f302e537a1e3c648025f54bd34d099846c881efba7e48253172d688b462f2",
+    },
+    [6] = {
+        sample = 6,
+        position = { 0, 0, 0, 0 },
+        size = { 0, 211, 0, 132 },
+        controlPoints = { { { 0, 6, 0.0625, 3 }, { 0, -3, 0, 7 }, { 0, 0, 0, 0 } }, { { 0, -3, 0, -5 }, { 0, 0, 0, 0 }, { -0.125, 2, 0, -1 } }, { { 0, -7, 0.5, 7 }, { 0, 5, 0, -5 }, { 0, 0, 0, -2 } }, { { 0, 4, 0.5, -1 }, { 0, 0, 0, 0 }, { 0, 4, 0, 2 } } },
+        queries = { {
+                method = "GetLength",
+            }, {
+                method = "GetPositionOnCurve",
+                t = 0.875,
+            }, {
+                method = "GetPositionOnCurve",
+                t = 0.23076923191547394,
+            }, {
+                method = "GetPositionOnCurve",
+                t = 0.25,
+            }, {
+                method = "GetTangentOnCurve",
+                t = 0.20000000298023224,
+            }, {
+                method = "GetTangentOnCurve",
+                t = 0.6000000238418579,
+            }, {
+                method = "GetTangentOnCurve",
+                t = 0.875,
+            }, {
+                method = "GetPositionOnCurveArcLength",
+                t = 0.2222222238779068,
+            }, {
+                method = "GetPositionOnCurveArcLength",
+                t = 0.8999999761581421,
+            }, {
+                method = "GetPositionOnCurveArcLength",
+                t = 0.6666666865348816,
+            }, {
+                method = "GetTangentOnCurveArcLength",
+                t = 0.800000011920929,
+            }, {
+                method = "GetTangentOnCurveArcLength",
+                t = 0.625,
+            } },
+        taskDelay = 510,
+        folderName = "1106469638",
+        digest = "d13bc4f87bf52005956238d641df5c178f01e45f27c52172d80749f1c447ada9",
+    },
+}
+
+local fnvSeed, fnvPrime = 2166136261, 16777619
+local MASK = 0xffffffff
+
+local function hashString(str)
+    local h = fnvSeed
+    for i = 1, #str do
+        h = bit32.bxor(h, string.byte(str, i))
+        h = bit32.band(h * fnvPrime, MASK)
+    end
+    return h
+end
+
+local function mixWord(word)
+    local lo = bit32.band(word, 65535)
+    local hi = bit32.rshift(word, 16)
+    local upper = bit32.band(33839 * hi + 60490 * lo, 65535)
+    return bit32.band(33839 * lo + bit32.lshift(upper, 16), MASK)
+end
+
+local function mix32(x)
+    x = bit32.band(x, MASK)
+    return mixWord(x), mixWord(bit32.bnot(x))
+end
+
+local function probe(fn, name)
+    assert(type(fn) == "function", name .. " is unavailable")
+    local source = debug.info(fn, "s")
+    assert(type(source) == "string", "missing source for " .. name)
+    return hashString(name .. "\0" .. source)
+end
+
+local function environmentFingerprint()
+    assert(debug and type(debug.info) == "function", "debug.info is required")
+    local targets = {
+        {getmetatable, "getmetatable"}, {setmetatable, "setmetatable"},
+        {tonumber, "tonumber"}, {tostring, "tostring"},
+        {rawset, "rawset"}, {rawget, "rawget"},
+        {select, "select"}, {xpcall, "xpcall"},
+        {assert, "assert"}, {error, "error"},
+        {pcall, "pcall"}, {type, "type"}, {next, "next"},
+        {getfenv, "getfenv"}, {setfenv, "setfenv"}, {typeof, "typeof"},
+        {string.gmatch, "gmatch"}, {string.format, "format"},
+        {string.match, "match"}, {string.find, "find"},
+        {string.char, "char"}, {string.byte, "byte"},
+        {string.gsub, "gsub"}, {string.sub, "sub"},
+        {string.rep, "rep"}, {string.unpack, "unpack"}, {string.pack, "pack"},
+        {table.concat, "concat"}, {table.insert, "insert"},
+        {table.pack, "pack"}, {table.clear, "clear"},
+        {table.create, "create"}, {table.move, "move"},
+        {bit32.bor, "bor"}, {bit32.bnot, "bnot"},
+        {bit32.bxor, "bxor"}, {bit32.band, "band"},
+        {bit32.lshift, "lshift"}, {bit32.rshift, "rshift"},
+        {bit32.rrotate, "rrotate"}, {bit32.lrotate, "lrotate"},
+        {bit32.countlz, "countlz"}, {bit32.countrz, "countrz"},
+        {debug.info, "info"}, {debug.traceback, "traceback"},
+    }
+    local acc = 4060023234
+    for _, target in ipairs(targets) do
+        local p = probe(target[1], target[2])
+        local a, b = mix32(p)
+        acc = bit32.bxor(bit32.band(acc + a + b, MASK), bit32.bnot(p))
+    end
+    return acc
+end
+
+local function deriveKey(fingerprint, seed)
+    local a = bit32.band(fingerprint, MASK)
+    local b = bit32.band(341819156 - a, MASK)
+    return bit32.bxor(bit32.bxor(a, b), seed)
+end
+
+local function checkCanary()
+    local slots = {}
+    slots.probe = true
+    local other = slots.probe2
+    assert(slots.probe == true, "table write failed")
+    slots.probe = nil
+    assert(slots.probe == nil, "table clear failed")
+    return other
+end
+
+local function metatableCanary(arg, salt)
+    local mt = { __index = arg }
+    local object = setmetatable({}, mt)
+    assert(getmetatable(object) == mt, "metatable assignment failed")
+    setmetatable(object, nil)
+    assert(getmetatable(object) == nil, "metatable removal failed")
+    return bit32.bxor(salt, 129318320)
+end
+
+local function closureGuard()
+    local function factory(x)
+        return function() return x end
+    end
+    local f = factory(230518056)
+    return type(f) == "function" and f() == 230518056
+end
+
+local function checkLuau()
+    assert(checkCanary() == nil, "table keys are not independent")
+    assert(metatableCanary({}, 0) == 129318320, "metatable check failed")
+    assert(closureGuard(), "closure capture failed")
+
+    local text = "info"
+    local bytes = buffer.fromstring(text)
+    assert(type(text) == "string" and type(bytes) == "buffer" and buffer.tostring(bytes) == text,
+        "string/buffer round trip failed")
+    assert(hashString(text .. "\0" .. type(text)) == 321628336
+        and hashString(text .. "\0" .. type(bytes)) == 1564172568, "checksum self-test failed")
+
+    local delta = 341819156 - 4060023234
+    assert(bit32.bxor(4060023234, delta) == 3550461072
+        and bit32.bxor(delta - 3065450428 + 3276583481, 123299635) == 699347196
+        and bit32.bxor(457235454, 123299635) == 471448781, "arithmetic check failed")
+    local fingerprint = environmentFingerprint()
+    assert(deriveKey(fingerprint, 0) ~= 0, "invalid fingerprint result")
+    return fingerprint
+end
+
+function AntiTamper.checkIntegrity()
+    return pcall(checkLuau)
+end
+
+AntiTamper.fnvSeed, AntiTamper.fnvPrime = fnvSeed, fnvPrime
+AntiTamper.hashString, AntiTamper.mix32 = hashString, mix32
+AntiTamper.probe, AntiTamper.environmentFingerprint = probe, environmentFingerprint
+AntiTamper.checkCanary, AntiTamper.metatableCanary = checkCanary, metatableCanary
+AntiTamper.deriveKey, AntiTamper.closureGuard = deriveKey, closureGuard
+
+local function finite(value)
+    return type(value) == "number" and value == value and math.abs(value) < math.huge
+end
+
+local function runtime()
+    return { Instance = Instance, UDim2 = UDim2, Path2DControlPoint = Path2DControlPoint,
+        task = task, typeof = typeof }
+end
+
+local function curveKind(method)
+    if method == "GetLength" then return "number" end
+    if string.find(method, "Position", 1, true) then return "UDim2" end
+    return "Vector2"
+end
+
+local function serialise(value, engine, depth, budget)
+    budget.count += 1
+    assert(depth <= MAX_DEPTH and budget.count <= MAX_NODES, "result exceeds serialisation limits")
+    local kind = engine.typeof(value)
+    if kind == "nil" then return { kind = "nil" } end
+    if kind == "number" then
+        assert(finite(value), "non-finite engine result")
+        return { kind = kind, value = value }
+    end
+    if kind == "boolean" or kind == "string" then
+        assert(kind ~= "string" or #value <= 512, "oversized string result")
+        return { kind = kind, value = value }
+    end
+    if kind == "UDim2" then
+        local parts = { value.X.Scale, value.X.Offset, value.Y.Scale, value.Y.Offset }
+        for i = 1, 4 do assert(finite(parts[i]), "invalid UDim2 result") end
+        return { kind = kind, parts = parts }
+    end
+    if kind == "Vector2" then
+        assert(finite(value.X) and finite(value.Y), "invalid Vector2 result")
+        return { kind = kind, parts = { value.X, value.Y } }
+    end
+    assert(kind == "table" and getmetatable(value) == nil, "unsupported engine result type")
+    local output = { kind = "table", entries = {} }
+    for key, child in pairs(value) do
+        assert(type(key) == "string" and #key <= 80, "invalid result key")
+        output.entries[key] = serialise(child, engine, depth + 1, budget)
+    end
+    return output
+end
+
+local function failure(status, message)
+    return { ok = false, usable = false, status = status, message = message, reconstruction = true }
+end
+
+function AntiTamper.profiles()
+    local output = {}
+    for _, sample in ipairs(PROFILE_IDS) do
+        local profile = PROFILES[sample]
+        table.insert(output, { sample = sample, digest = profile.digest,
+            controlPoints = #profile.controlPoints, queries = #profile.queries })
+    end
+    return output
+end
+
+function AntiTamper.capture(sample, options, engine)
+    if sample == nil then sample = 1 end
+    if options == nil then options = {} end
+    if type(sample) ~= "number" or not PROFILES[sample] then return failure("invalid-profile", "available profiles: 1, 2, 3, 5, 6") end
+    if type(options) ~= "table" or getmetatable(options) ~= nil
+        or options.scheduler ~= nil and type(options.scheduler) ~= "boolean" then
+        return failure("invalid-options", "scheduler must be a boolean")
+    end
+    if engine == nil then engine = runtime() end
+    if type(engine) ~= "table" or type(engine.typeof) ~= "function" or not engine.Instance
+        or not engine.UDim2 or not engine.Path2DControlPoint or (options.scheduler ~= false and not engine.task) then
+        return failure("invalid-runtime", "Roblox APIs are required for capture; checkIntegrity() runs in standalone Luau")
+    end
+    local profile = PROFILES[sample]
+    local report = { schema = SCHEMA, sample = sample, digest = profile.digest,
+        scheduler = options.scheduler ~= false, ok = false, status = "baseline-required", usable = true,
+        measurements = {}, diagnostics = {}, cleanupErrors = 0, reconstruction = true }
+    local objects, threads = {}, {}
+    local function diagnostic(id, message)
+        table.insert(report.diagnostics, { id = id, message = string.sub(tostring(message), 1, 512) })
+    end
+    local healthy, fingerprint = AntiTamper.checkIntegrity()
+    if not healthy then
+        report.usable = false
+        report.status = "integrity-error"
+        diagnostic("luau", fingerprint)
+        return report
+    end
+    report.fingerprint = fingerprint
+
+    local function record(id, callback)
+        assert(#report.measurements < MAX_ROWS, "too many measurements")
+        local success, value = pcall(function()
+            return serialise(callback(), engine, 0, { count = 0 })
+        end)
+        local row = { id = id, success = success }
+        if success then row.value = value else report.usable = false; diagnostic(id, value) end
+        table.insert(report.measurements, row)
+        return success
+    end
+    local function create(class)
+        local object = engine.Instance.new(class)
+        table.insert(objects, object)
+        return object
+    end
+    local function makeUDim(parts)
+        return engine.UDim2.new(parts[1], parts[2], parts[3], parts[4])
+    end
+    local function expectRejection(id, callback)
+        local accepted, message = pcall(callback)
+        if not accepted then diagnostic(id, message) end
+        return accepted
+    end
+    record("lifecycle.destroy", function()
+        local loose = create("Folder")
+        local gui, frame, curve = create("ScreenGui"), create("Frame"), create("Path2D")
+        frame.Parent = gui
+        curve.Parent = frame
+        gui:Destroy()
+        loose:Destroy()
+        return { frameDetached = frame.Parent == nil, curveDetached = curve.Parent == nil }
+    end)
+    if report.scheduler then
+        record("scheduler.cancel", function()
+            local taskApi = engine.task
+            assert(type(taskApi) == "table" and type(taskApi.cancel) == "function", "task.cancel is unavailable")
+            local function remember(thread)
+                table.insert(threads, thread)
+                return thread
+            end
+            local resumed = false
+            local first = remember(taskApi.spawn(function() taskApi.wait(0); resumed = true end))
+            local second = remember(taskApi.spawn(function() end))
+            local deferred = remember(taskApi.defer(function() resumed = true end))
+            local delayed = remember(taskApi.delay(profile.taskDelay, function() resumed = true end))
+            local firstBefore, secondBefore = coroutine.status(first), coroutine.status(second)
+            for _, thread in ipairs(threads) do
+                if coroutine.status(thread) ~= "dead" then taskApi.cancel(thread) end
+                assert(coroutine.status(thread) == "dead", "task cancellation did not stop the thread")
+            end
+            return { resumedAfterCancel = resumed, first = coroutine.status(first), second = coroutine.status(second),
+                deferred = coroutine.status(deferred), delayed = coroutine.status(delayed),
+                firstBeforeCancel = firstBefore, secondBeforeCancel = secondBefore }
+        end)
+    end
+    local gui, curve
+    local geometryReady = record("curve.setup", function()
+        gui = create("ScreenGui")
+        local frame = create("Frame")
+        frame.Position = makeUDim(profile.position)
+        frame.Size = makeUDim(profile.size)
+        frame.Parent = gui
+        curve = create("Path2D")
+        curve.Parent = frame
+        local points = {}
+        for index, point in ipairs(profile.controlPoints) do
+            points[index] = engine.Path2DControlPoint.new(makeUDim(point[1]), makeUDim(point[2]), makeUDim(point[3]))
+        end
+        curve:SetControlPoints(points)
+        return { points = #points }
+    end)
+    if geometryReady then
+        for index, query in ipairs(profile.queries) do
+            record("curve." .. tostring(index) .. "." .. query.method, function()
+                local value
+                if query.t == nil then value = curve[query.method](curve)
+                else value = curve[query.method](curve, query.t) end
+                assert(engine.typeof(value) == curveKind(query.method), "wrong Path2D result type")
+                return value
+            end)
+        end
+    end
+    if gui then record("curve.destroy", function() gui:Destroy(); return true end) end
+    record("folder.destroyed-parent", function()
+        local parent, child = create("Folder"), create("Folder")
+        local empty = #parent:GetChildren() == 0
+        parent:Destroy()
+        local accepted = expectRejection("folder.reparent", function() child.Parent = parent end)
+        child.Name = profile.folderName
+        local found = parent:WaitForChild(profile.folderName, 0)
+        local result = { initialEmpty = empty, acceptedParenting = accepted, foundChild = found == child,
+            foundNothing = found == nil, parentIsNil = child.Parent == nil }
+        parent:Destroy()
+        child:Destroy()
+        return result
+    end)
+    for index = #threads, 1, -1 do
+        local success, message = pcall(function()
+            if coroutine.status(threads[index]) ~= "dead" then engine.task.cancel(threads[index]) end
+            assert(coroutine.status(threads[index]) == "dead", "thread survived task.cancel")
+        end)
+        if not success then
+            report.cleanupErrors += 1
+            diagnostic("cleanup.thread", message)
+            local closed, closeError = pcall(coroutine.close, threads[index])
+            if not closed then diagnostic("cleanup.thread.close", closeError) end
+        end
+    end
+    for index = #objects, 1, -1 do
+        local success, message = pcall(function() objects[index]:Destroy() end)
+        if not success then report.cleanupErrors += 1; diagnostic("cleanup.instance", message) end
+    end
+    if report.cleanupErrors > 0 then report.usable = false end
+    if not report.usable then report.status = "probe-error" end
+    return report
+end
+
+local function validTree(root)
+    local seen, pending, count = {}, { { root, 0 } }, 0
+    while #pending > 0 do
+        local item = table.remove(pending)
+        local value, depth = item[1], item[2]
+        count += 1
+        if count > MAX_NODES or depth > MAX_DEPTH then return false end
+        local kind = type(value)
+        if kind == "number" then if not finite(value) then return false end
+        elseif kind == "string" then if #value > 512 then return false end
+        elseif kind == "table" then
+            if seen[value] or getmetatable(value) ~= nil then return false end
+            seen[value] = true
+            for key, child in pairs(value) do
+                if type(key) == "string" then if #key > 80 then return false end
+                elseif not finite(key) or key % 1 ~= 0 then return false end
+                if count + #pending >= MAX_NODES then return false end
+                table.insert(pending, { child, depth + 1 })
+            end
+        elseif kind ~= "boolean" then return false end
+    end
+    return true
+end
+
+local function isArray(list, size)
+    if type(list) ~= "table" or getmetatable(list) ~= nil or #list ~= size then return false end
+    local count = 0
+    for key in pairs(list) do
+        if type(key) ~= "number" or key % 1 ~= 0 or key < 1 or key > size then return false end
+        count += 1
+    end
+    return count == size
+end
+
+local function validValue(value, expected)
+    if type(value) ~= "table" then return false end
+    if type(expected) == "table" then
+        if value.kind ~= "table" or type(value.entries) ~= "table" then return false end
+        for key, kind in pairs(expected) do
+            local item = value.entries[key]
+            if type(item) ~= "table" or item.kind ~= kind or type(item.value) ~= kind then return false end
+        end
+        for key in pairs(value.entries) do if not expected[key] then return false end end
+        return true
+    end
+    if value.kind ~= expected then return false end
+    if expected == "UDim2" or expected == "Vector2" then
+        if not isArray(value.parts, expected == "UDim2" and 4 or 2) then return false end
+        for _, part in ipairs(value.parts) do if not finite(part) then return false end end
+        return true
+    end
+    return type(value.value) == expected
+end
+
+local function validSnapshot(snapshot)
+    if type(snapshot) ~= "table" or not validTree(snapshot) or snapshot.schema ~= SCHEMA
+        or snapshot.usable ~= true or snapshot.cleanupErrors ~= 0 or type(snapshot.scheduler) ~= "boolean"
+        or not finite(snapshot.fingerprint) or snapshot.fingerprint % 1 ~= 0
+        or snapshot.fingerprint < 0 or snapshot.fingerprint > MASK
+        or type(snapshot.sample) ~= "number" or not PROFILES[snapshot.sample] then return false end
+    local profile = PROFILES[snapshot.sample]
+    local rows = snapshot.measurements
+    if snapshot.digest ~= profile.digest or not isArray(rows, #profile.queries + (snapshot.scheduler and 5 or 4)) then
+        return false
+    end
+    local cursor = 0
+    local function take(id, expected)
+        cursor += 1
+        local row = rows[cursor]
+        return type(row) == "table" and row.id == id and row.success == true and validValue(row.value, expected)
+    end
+    if not take("lifecycle.destroy", { frameDetached = "boolean", curveDetached = "boolean" }) then return false end
+    if snapshot.scheduler and not take("scheduler.cancel", {
+        resumedAfterCancel = "boolean", first = "string", second = "string", deferred = "string",
+        delayed = "string", firstBeforeCancel = "string", secondBeforeCancel = "string",
+    }) then return false end
+    if not take("curve.setup", { points = "number" })
+        or rows[cursor].value.entries.points.value ~= #profile.controlPoints then return false end
+    for index, query in ipairs(profile.queries) do
+        if not take("curve." .. tostring(index) .. "." .. query.method, curveKind(query.method)) then return false end
+    end
+    return take("curve.destroy", "boolean") and take("folder.destroyed-parent", {
+        initialEmpty = "boolean", acceptedParenting = "boolean", foundChild = "boolean",
+        foundNothing = "boolean", parentIsNil = "boolean",
+    })
+end
+
+local function compareSnapshots(reference, observed, tolerance)
+    if tolerance == nil then tolerance = {} end
+    if type(tolerance) ~= "table" or getmetatable(tolerance) ~= nil then
+        return failure("invalid-tolerance", "expected a tolerance table")
+    end
+    local absolute, relative = tolerance.absolute, tolerance.relative
+    if absolute == nil then absolute = 0 end
+    if relative == nil then relative = 0 end
+    if not finite(absolute) or not finite(relative) or absolute < 0 or relative < 0 or absolute > 1 or relative > 1 then
+        return failure("invalid-tolerance", "tolerances must be finite numbers between 0 and 1")
+    end
+    if reference.sample ~= observed.sample or reference.digest ~= observed.digest or reference.scheduler ~= observed.scheduler then
+        return failure("incompatible-captures", "profile and scheduler settings must match")
+    end
+    local differences = {}
+    if reference.fingerprint ~= observed.fingerprint then table.insert(differences, "fingerprint") end
+    local function compare(left: any, right: any, location: string)
+        if #differences >= 64 then return end
+        if type(left) ~= type(right) then table.insert(differences, location); return end
+        if type(left) == "number" then
+            if math.abs(left - right) > absolute + relative * math.max(math.abs(left), math.abs(right)) then
+                table.insert(differences, location)
+            end
+        elseif type(left) == "table" then
+            for key, child in pairs(left) do compare(child, right[key], location .. "." .. tostring(key)) end
+            for key in pairs(right) do
+                if left[key] == nil and #differences < 64 then table.insert(differences, location .. "." .. tostring(key)) end
+            end
+        elseif left ~= right then table.insert(differences, location) end
+    end
+    compare(reference.measurements, observed.measurements, "measurements")
+    return { ok = #differences == 0, status = #differences == 0 and "reference-match" or "reference-mismatch",
+        differences = differences, reconstruction = true }
+end
+
+function AntiTamper.compare(reference, observed, tolerance)
+    if not validSnapshot(reference) then return failure("invalid-reference", "expected a usable schema 2 capture") end
+    if not validSnapshot(observed) then return failure("invalid-observation", "expected a usable schema 2 capture") end
+    return compareSnapshots(reference, observed, tolerance)
+end
+
+function AntiTamper.verify(reference, sample, options, engine, tolerance)
+    if reference ~= nil then
+        if not validSnapshot(reference) then return failure("invalid-reference", "expected a usable schema 2 capture") end
+        if sample == nil then sample = reference.sample end
+        if options == nil then options = { scheduler = reference.scheduler } end
+    end
+    local observation = AntiTamper.capture(sample, options, engine)
+    if reference == nil or not observation.usable then
+        return { ok = false, status = observation.status, message = observation.message, observation = observation }
+    end
+    if not validSnapshot(observation) then return failure("invalid-observation", "incomplete measurement data") end
+    local result = compareSnapshots(reference, observation, tolerance)
+    result.observation = observation
+    return result
+end
+
+function AntiTamper.captureAll(options, engine)
+    local references = {}
+    for index, sample in ipairs(PROFILE_IDS) do
+        local snapshot = AntiTamper.capture(sample, options, engine)
+        if not snapshot.usable then
+            snapshot.sample = sample
+            return nil, snapshot
+        end
+        if not validSnapshot(snapshot) then return nil, failure("invalid-observation", "incomplete measurement data") end
+        references[index] = snapshot
+    end
+    return references
+end
+
+function AntiTamper.verifyAll(references, options, engine, tolerance)
+    if references == nil then return failure("baseline-required", "supply trusted captures from captureAll()") end
+    if not isArray(references, #PROFILE_IDS) then return failure("invalid-reference", "expected five profiles") end
+    for index, sample in ipairs(PROFILE_IDS) do
+        local reference = references[index]
+        if type(reference) ~= "table" or rawget(reference, "sample") ~= sample then
+            return failure("invalid-reference", "expected profile " .. tostring(sample) .. " at index " .. tostring(index))
+        end
+        local result = AntiTamper.verify(reference, sample, options, engine, tolerance)
+        if not result.ok then
+            result.sample = sample
+            return result
+        end
+    end
+    return { ok = true, status = "reference-match", checked = #PROFILE_IDS, reconstruction = true }
+end
+
+return table.freeze(AntiTamper)
